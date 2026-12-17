@@ -527,10 +527,25 @@ fbq('track', 'PageView');
     try { fbq('track', event, { content_name: name, content_category: lang }); } catch (e) {}
   }
 
+  // One bot, one flow per language (SendPulse flow IDs). Anything else -> English flow.
+  const BOT = 'Secretgoldea_bot';
+  const FLOW = {
+    en: '6a80a39e3abae1d1fe055d50',
+    es: '6b24022b52ca279b0d063e1a',
+    it: '6b24030f26fe707f8403f3c2',
+    de: '6b2403d4c0bcd045080297a3',
+    fr: '6b24049a48e93685e104b006',
+    pt: '6b240566c11136a88a06fcce',
+    nl: '6b24066ac1848771430f321f',
+    pl: '6b24074946c69dda230ac7e1'
+  };
+  const flow = FLOW[lang] || FLOW.en;
   const cta = document.getElementById('cta');
+  cta.href = 'https://t.me/' + BOT + '?start=' + flow;
+  cta.dataset.tg = 'resolve?domain=' + BOT + '&start=' + flow;
   cta.addEventListener('click', e => {
     e.preventDefault();
-    track('Lead', 'Telegram Bot');
+    track('Lead', 'Telegram Bot ' + lang);
     setTimeout(() => openTelegram(cta), 200); // lets the Pixel event leave first
   });
 
