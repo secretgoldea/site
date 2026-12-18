@@ -550,6 +550,7 @@ fbq('track', 'PageView');
     const v = new URLSearchParams({
       start: flow,
       click_id: clickId,
+      ts: String(Math.floor(Date.now() / 1000)),
       fbp: getCookie('_fbp'),
       fbc: getCookie('_fbc') || savedFbc,
       px: px,
