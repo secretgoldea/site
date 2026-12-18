@@ -581,8 +581,8 @@ fbq('track', 'PageView');
   cta.addEventListener('click', e => {
     e.preventDefault();
     const clickId = newClickId();
-    // Same eventID in all 12 pixels; Lead now comes later, from the bot (Conversions API)
-    try { fbq('trackCustom', 'ClickTelegram', { content_name: 'Telegram Bot ' + lang, content_category: lang, px: px }, { eventID: 'click_' + clickId }); } catch (err) {}
+    // Lead on click (browser, all pixels). The real bot start is sent later by SendPulse as "EntrouNoTelegram".
+    try { fbq('track', 'Lead', { content_name: 'Telegram Bot ' + lang, content_category: lang, px: px }, { eventID: 'click_' + clickId }); } catch (err) {}
     const url = pulseLink(flow, clickId);
     // Goes through SendPulse's redirect so the variables are saved, then opens Telegram
     setTimeout(() => { window.open(url, '_blank', 'noopener') || (location.href = url); }, 200);
